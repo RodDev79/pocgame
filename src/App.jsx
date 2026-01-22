@@ -7,7 +7,8 @@ const HEROES = [
     name: 'El Arquitecto del Nexo',
     career: 'Ingeniería de Software',
     desc: 'Manipula la realidad binaria para construir puentes de datos imposibles.',
-    image: '/assets/nexus_architect.png',
+    image: '/assets/nexus_architect_card.png',
+    imageMobile: '/assets/nexus_architect_mobile.png',
     history: 'En un mundo amenazado por el caos digital, el Arquitecto re-escribe el código de la realidad. Su visión le permite ver el nexo entre todas las cosas.',
     questions: [
       { q: '¿Prefieres construir estructuras desde cero o arreglar lo que ya existe?', a1: 'Construir desde cero', a2: 'Analizar y reparar' },
@@ -127,7 +128,7 @@ function App() {
 
         <div className="narrative-flex-layout">
           <img
-            src={selectedHero.image}
+            src={window.innerWidth <= 480 && selectedHero.imageMobile ? selectedHero.imageMobile : selectedHero.image}
             alt={selectedHero.name}
             className="card-image narrative-hero-img"
           />
@@ -179,7 +180,11 @@ function App() {
             onClick={() => handleSelect(hero)}
           >
             <div className="card-inner">
-              <img src={hero.image} alt={hero.name} className="card-image" />
+              <img
+                src={window.innerWidth <= 480 && hero.imageMobile ? hero.imageMobile : hero.image}
+                alt={hero.name}
+                className="card-image"
+              />
               <p className="card-career">{hero.career}</p>
               <h2 className="card-title">{hero.name}</h2>
               <p className="card-desc">{hero.desc}</p>
